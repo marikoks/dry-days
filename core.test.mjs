@@ -117,3 +117,14 @@ test("invalid, duplicate, future or corrupt data rejected", () => {
       ),
     );
 });
+test("2027 rollover and future previews never award credit", () => {
+  const last = "2026-12-31";
+  assert.equal(shift("2026-12", 1), "2027-01");
+  assert.equal(calendar("2027-01")[5], "2027-01-01");
+  assert.equal(calendar("2028-02").at(-1), "2028-02-29");
+  assert.equal(shift("2099-12", 1), "2100-01");
+  assert.equal(stats(run(2, last), last, "2027-01").missing, 0);
+  assert.equal(valid("2027-01-01", last), false);
+  assert.equal(stats(run(2, last), "2027-01-01").active.count, 2);
+  assert.equal(stats(run(2, last), "2027-01-02").active, null);
+});

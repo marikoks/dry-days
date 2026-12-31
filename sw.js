@@ -1,5 +1,5 @@
 const prefix = "dry-days-shell-";
-const version = prefix + "1";
+const version = prefix + "2";
 const assets = [
   "./",
   "index.html",

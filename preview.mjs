@@ -12,6 +12,7 @@ const types = {
 export function preview() {
   const server = createServer(async (req, res) => {
     const path = req.url.split("?")[0];
+    if (path === "/test-observer") return res.end("Test observer");
     if (path === "/") {
       res.writeHead(302, { Location: "/dry-days/" });
       return res.end();
@@ -42,10 +43,7 @@ export function preview() {
     res.setHeader("Cache-Control", "no-store");
     res.end(
       name === "sw.js" && server.update
-        ? file
-            .toString()
-            .replace("prefix+'1'", "prefix+'2'")
-            .replace('prefix + "1"', 'prefix + "2"')
+        ? file.toString().replace('prefix + "2"', 'prefix + "3"')
         : file,
     );
   });

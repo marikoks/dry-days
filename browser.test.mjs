@@ -174,14 +174,52 @@ try {
     null,
     { timeout: 7000 },
   );
+  // Observe activation outside the app scope so this tab cannot hold the old worker open.
+  const observer = await ctx.newPage();
+  await observer.goto(new URL("/test-observer", url).href);
   await q.close();
+  await observer.waitForFunction(
+    async (url) => {
+      const reg = await navigator.serviceWorker.getRegistration(url);
+      return (
+        reg?.active?.state === "activated" &&
+        !reg.waiting &&
+        (await caches.keys()).join() === "dry-days-shell-3"
+      );
+    },
+    url,
+    { timeout: 12000 },
+  );
+  await observer.close();
   const r = await launch();
   await count(0, r);
   await r.waitForFunction(
-    async () => (await caches.keys()).join() === "dry-days-shell-2",
+    async () => (await caches.keys()).join() === "dry-days-shell-3",
     null,
     { timeout: 5000 },
   );
+  await r.clock.setFixedTime(new Date("2027-01-01T04:59:59Z"));
+  await r.waitForSelector('[aria-current="date"][aria-label^="Dec 31"]');
+  await r.click("#next");
+  assert.equal(await r.innerText("#month"), "January 2027");
+  assert.equal(await r.locator("#grid button:disabled").count(), 31);
+  await r.click("#month");
+  await r.fill("#year", "2028");
+  await r.selectOption("#pick", "02");
+  await r.click("dialog button:first-of-type");
+  assert.equal(await r.innerText("#month"), "February 2028");
+  assert.equal(await r.locator("#grid button:disabled").count(), 29);
+  await r.click("#today");
+  assert.equal(await r.innerText("#month"), "December 2026");
+  await r.click("#free");
+  await count(1, r);
+  await r.clock.setFixedTime(new Date("2027-01-01T05:00:00Z"));
+  await r.waitForSelector('[aria-current="date"][aria-label^="Jan 1"]');
+  assert.equal(await r.innerText("#month"), "January 2027");
+  assert.equal(await r.locator("#grid button:enabled").count(), 1);
+  await count(1, r);
+  await r.click("#free");
+  await count(2, r);
   assert.deepEqual(errors, []);
   console.log(
     "PASS layouts, edits, undo, import, recovery, deletion, export, reopening, offline, update",

@@ -209,7 +209,7 @@ function render() {
 function drawMonth() {
   $("#month").textContent = heading(month);
   $("#prev").disabled = month === "1000-01";
-  $("#next").disabled = month >= day.slice(0, 7);
+  $("#next").disabled = month === "9999-12";
   const grid = $("#grid");
   grid.innerHTML = "Sun Mon Tue Wed Thu Fri Sat"
     .split(" ")
@@ -236,6 +236,11 @@ function drawMonth() {
       "</i>";
     b.onclick = () => edit(d);
     grid.append(b);
+  }
+  if (month > day.slice(0, 7)) {
+    $("#summary").innerHTML =
+      "<h2>Upcoming month</h2><p>You can log each day when it arrives in New York.</p>";
+    return;
   }
   const s = stats(data.entries, day, month);
   $("#summary").innerHTML =
@@ -330,7 +335,7 @@ function historyView(s) {
 }
 function move(k) {
   const m = shift(month, k);
-  if (m.length === 7 && m <= day.slice(0, 7)) {
+  if (valid(m + "-01", "9999-12-31")) {
     month = m;
     drawMonth();
   }
@@ -348,18 +353,16 @@ click("month", () => {
           format("2000-" + pad(i + 1) + "-01", { month: "long" }) +
           "</option>",
       ).join("") +
-      '</select></label><label>Year<input id="year" type="number" inputmode="numeric" min="1000" max="' +
-      day.slice(0, 4) +
-      '" required></label><p id="error" role="alert"></p>',
+      '</select></label><label>Year<input id="year" type="number" inputmode="numeric" min="1000" max="9999" required></label><p id="error" role="alert"></p>',
     [
       [
         "Show month",
         () => {
           const m = $("#year").value + "-" + $("#pick").value;
-          if (!valid(m + "-01", day)) {
+          if (!valid(m + "-01", "9999-12-31")) {
             dialog.showModal();
             $("#error").textContent =
-              "Select a past or current month with a four-digit year.";
+              "Enter a four-digit year from 1000 to 9999.";
             return false;
           }
           month = m;
@@ -497,8 +500,7 @@ click("delete", () =>
 function roll() {
   const now = today();
   if (now !== day && data) {
-    if (month === day.slice(0, 7) || month > now.slice(0, 7))
-      month = now.slice(0, 7);
+    if (month === day.slice(0, 7)) month = now.slice(0, 7);
     day = now;
     toast.hidden = true;
     render();

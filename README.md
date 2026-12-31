@@ -14,7 +14,7 @@ In Safari, open [Dry Days](https://marikoks.github.io/dry-days/), use Share, cho
 
 ## Daily use
 
-New York calendar dates are authoritative. Only recorded alcohol-free dates earn credit. Today may remain pending until midnight. An earlier blank breaks continuity. Tap a date to correct or clear it. Use the month heading to jump to another month. Monthly unrecorded totals include today if blank. History covers periods with recorded entries.
+New York calendar dates are authoritative. Only recorded alcohol-free dates earn credit. Today may remain pending until midnight. An earlier blank breaks continuity. Tap a date to correct or clear it. Swipe or use the arrows to browse across years. Tap the month heading to jump to any month, including future months. Future dates stay locked until they arrive in New York. Tap Today to return to the current month. Monthly unrecorded totals include today if blank. History covers periods with recorded entries.
 
 ## Protect your data
 
