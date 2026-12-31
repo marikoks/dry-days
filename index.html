@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#09121f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Dry Days" />
+    <title>Dry Days</title>
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple.png" />
+    <link rel="icon" href="./192.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="6" width="26" height="23" rx="6" />
+          <path d="M10 3v6m12-6v6M10 18l4 4 8-9" /></svg
+        >Dry Days
+      </h1>
+      <button id="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l4 2" /></svg
+        ><span>History</span>
+      </button>
+    </header>
+    <main hidden>
+      <div>
+        <section id="hero" aria-live="polite"></section>
+        <h2>Personal records</h2>
+        <div id="records"></div>
+        <h2>Daily check-in <small id="date"></small></h2>
+        <div id="log">
+          <button id="free">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 3 3 5-6" /></svg
+            >Alcohol-Free Today
+          </button>
+          <button id="used">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 12h8" /></svg
+            >Consumed Alcohol
+          </button>
+        </div>
+      </div>
+      <div>
+        <section id="calendar">
+          <nav>
+            <button id="month"></button><button id="today">Today</button
+            ><button aria-label="Previous month" id="prev">‹</button
+            ><button aria-label="Next month" id="next">›</button>
+          </nav>
+          <div id="grid"></div>
+          <div id="legend">
+            <span>✓ Free</span><span>− Consumed</span><span>· Unrecorded</span
+            ><span>○ Today</span>
+          </div>
+        </section>
+        <section id="summary"></section>
+      </div>
+      <details id="settings">
+        <summary>Settings &amp; data</summary>
+        <button id="theme"></button
+        ><button id="backup">Export JSON backup</button>
+        <p id="last"></p>
+        <button id="import">Restore JSON backup</button
+        ><input
+          hidden
+          type="file"
+          accept=".json,application/json"
+          id="file"
+        /><button id="recovery" hidden>Download pre-restore backup</button>
+        <button id="csv">Export history as CSV</button
+        ><button id="delete" class="danger">Delete all records</button>
+        <p>
+          Entries stay in this browser or installed app. Clearing storage,
+          removing the app or replacing your device can erase them. Save backups
+          regularly in a private location. Exported files are unencrypted.
+        </p>
+        <p id="offline">Offline access pending</p>
+      </details>
+    </main>
+    <article hidden></article>
+    <footer>New York time · Stored on this device</footer>
+    <dialog aria-labelledby="title"></dialog>
+    <aside hidden role="status"></aside>
+  </body>
+</html>
